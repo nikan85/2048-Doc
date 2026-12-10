@@ -47,4 +47,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   addEventListener('mouseup',function(){c.classList.remove('dn')});
   document.addEventListener('mouseleave',function(){c.style.opacity=0;g.style.opacity=0});
 }
+  /* back to top */
+  var tt=$('#toTop');
+  addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>500)},{passive:true});
+  tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  /* save as pdf */
+  $('#pdfBtn').onclick=function(){window.print()};
 })();

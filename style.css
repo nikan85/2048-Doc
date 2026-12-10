@@ -68,13 +68,13 @@ ul.chk{list-style:none;padding:0;margin:0}
 ul.chk li{padding-inline-start:30px;position:relative}
 ul.chk li::before{content:"</>";position:absolute;right:0;color:var(--o);font:800 .75rem/2.6 'Courier New',monospace}
 .good{color:#3d9a5a;font-weight:700}.bad{color:var(--r);font-weight:700}
-.end{text-align:center;padding:60px 0 30px;color:var(--mute)}
+.end{text-align:center;padding:40px 0 8px;color:var(--mute)}
 .end .mono{color:var(--o);font-size:1.3rem;font-weight:800}
 #rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
 #rail a{width:12px;height:12px;border-radius:4px;background:var(--board);display:block;position:relative;transition:transform .3s,background .3s}
 #rail a.on{background:var(--r);transform:scale(1.5) rotate(45deg)}
 #rail a:hover::after{content:attr(data-t);position:absolute;left:22px;top:-6px;background:var(--code);color:var(--codeink);font:.72rem/1.8 'Vazirmatn';padding:0 10px;border-radius:6px;white-space:nowrap}
-#top{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#top{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:grid; grid-template-columns: 1fr auto 1fr; align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 .95rem 'Courier New',monospace;direction:ltr;flex-direction:row-reverse;transition:transform .3s}
 .brand:hover{transform:translateX(-4px)}
 .mk{background:var(--code);color:var(--y);border-radius:7px;padding:1px 9px;font-weight:800;transition:transform .3s,background .3s}
@@ -94,8 +94,57 @@ ul.chk li::before{content:"</>";position:absolute;right:0;color:var(--o);font:80
 #glow.big{transform:scale(1.3)}
 #cur.dn{transform:scale(.8)}
 .sp-t{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:998;animation:sp .7s forwards}
+.sign{text-align:center;padding:24px 0 50px;margin-top:0;border-top:1px dashed var(--line)}
+.sg-code{color:var(--mute);font-size:.85rem;margin-bottom:12px}
+.sg-tiles{display:inline-flex;gap:8px;padding:8px;background:var(--board);border-radius:12px;direction:ltr}
+.sg-tiles span{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;font:800 1.3rem 'Courier New',monospace;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.sg-tiles span:nth-child(2){transition-delay:.08s}
+.sg-tiles span:nth-child(3){transition-delay:.16s}
+.sg-tiles:hover span{transform:translateY(-8px) rotate(-6deg);box-shadow:0 10px 18px rgba(0,0,0,.2)}
+.sg-line{margin-top:14px;font-size:.95rem;color:var(--mute)}
+.sg-line b{color:var(--r)}
+.sg-tiles .t2{color:#776e65}
+.caret{display:inline-block;width:8px;height:1em;background:var(--o);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+#toTop{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border:0;border-radius:12px;background:var(--r);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;box-shadow:0 8px 18px rgba(246,94,59,.35);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+#toTop span{font-size:1.2rem;font-weight:800}
+#toTop small{font:700 .55rem 'Courier New',monospace;opacity:.85;margin-top:2px}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:var(--y);color:#5f564d;transform:translateY(-5px)}
+#toTop:hover span{animation:up .6s infinite}
+#pdfBtn{height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 .82rem 'Vazirmatn',sans-serif;line-height:1;white-space:nowrap;cursor:pointer;transition:transform .3s,background .3s,color .3s,border-color .3s}
+#pdfBtn .ic{font-size:1rem;transition:transform .3s}
+#pdfBtn:hover{background:var(--r);color:#fff;border-color:var(--r);transform:translateY(-3px)}
+#pdfBtn:hover .ic{transform:translateY(2px)}
+@media(max-width:560px){#pdfBtn{padding:0 10px;font-size:.75rem}.tools{gap:6px}}
+
+@page{size:A4;margin:0}
+@media print{
+    :root,:root[data-theme="light"],:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#1d1916;--ink:#e6dccd;--mute:#a89886;--card:#27221e;--line:#3a332d;--tile:#3a332d;--board:#4a4038;--code:#14110f}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+    html{background:var(--bg)}
+    body{background:transparent;font-size:13px;padding:0}
+    #top,#rail,#cur,#glow,#toTop,.hint,.caret{display:none!important}
+    .rv{opacity:1!important;transform:none!important}
+    main{max-width:none;padding:0 14mm}
+    section{padding:24px 0 8px}
+    .cover{min-height:auto;padding-top:20px!important;break-after:page}
+    #toc{break-after:page}
+
+    /* باکس‌ها هیچ‌وقت وسطشون بریده نمی‌شن */
+    .card,.item,.code,.note,.meta>div,.t,.toc a,.steps li,.bonus .card{break-inside:avoid}
+
+    /* تیتر + نوار + اولین محتوا همیشه کنار هم */
+    h2,h3,.bar,section>.rv:first-child,p{break-after:avoid}
+    h2,h3{break-inside:avoid}
+    p{orphans:3;widows:3}
+
+    a{color:inherit;text-decoration:none}
+}
+@keyframes up{50%{transform:translateY(-4px)}}
+@keyframes blink{50%{opacity:0}}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(0);opacity:0}}
 @media(hover:hover) and (pointer:fine){body.cc,body.cc a,body.cc button{cursor:none}}
 @media(max-width:900px){#rail{display:none}}
 @media(max-width:560px){section{padding-top:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:620px){#top .brand .bt{display:none}#pdfBtn .tx{font-size:.75rem}}

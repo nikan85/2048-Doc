@@ -9,7 +9,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="top"><a href="#cover" class="brand"><span class="mk">2048</span><span>2048 documentation</span></a><div class="tools"><div id="ring" title="میزان مطالعه"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edc22e"/><stop offset="1" stop-color="#f65e3b"/></linearGradient></defs><circle cx="20" cy="20" r="16" pathLength="100" class="tr"/><circle id="rg" cx="20" cy="20" r="16" pathLength="100" class="pr"/></svg><span id="rn">۰</span></div><button id="theme" aria-label="تغییر تم">◐</button></div></header>
+<header id="top">
+  <div class="hd-r"><button id="pdfBtn" aria-label="دانلود فایل PDF" title="ذخیره به صورت PDF"><span class="tx">دانلود PDF</span></button></div>
+  <a href="#cover" class="brand"><span class="mk">2048</span><span class="bt">documentation</span></a>
+  <div class="tools"><div id="ring" title="میزان مطالعه"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edc22e"/><stop offset="1" stop-color="#f65e3b"/></linearGradient></defs><circle cx="20" cy="20" r="16" pathLength="100" class="tr"/><circle id="rg" cx="20" cy="20" r="16" pathLength="100" class="pr"/></svg><span id="rn">۰</span></div><button id="theme" aria-label="تغییر تم">◐</button></div>
+</header>
 <nav id="rail"></nav>
 <div id="glow"></div><div id="cur">۲</div>
 <main>
@@ -126,8 +130,14 @@
   <div class="code"><span class="c">// بد</span><br>x, y, arr, a2<br><span class="c">// خوب</span><br>score, mergeBlocks</div></div>
   <div class="end rv"><div class="mono">return 0;</div>موفق باشید.</div>
 </section>
+  <footer class="sign rv">
+    <div class="sg-code mono">// designed &amp; developed by</div>
+    <div class="sg-tiles" aria-label="NYK">
+      <span class="t2">N</span><span class="t8">Y</span><span class="t32">K</span>
+    </div>
+  </footer>
 </main>
-
+<button id="toTop" aria-label="برگشت به بالا"><span>↑</span><small>2048</small></button>
 
 <script src="script.js"></script>
 </body>
